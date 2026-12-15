@@ -1,50 +1,47 @@
 # DBM Session 11 · Start here
 
-## Continue your project
+## Visual Studio setup
 
-Use the solution and database that already contain the Session 10 V4 relationship. Keep your own appsettings.json,
-design-time factory and every migration. Check the intended database and the latest applied migration.
-From the solution folder, restore the local EF tool if needed.
+Open the .sln. Open Tools > NuGet Package Manager > Package Manager Console.
+Select EF10_InventoryDBLibrary as the PMC Default project. Right-click EF10_InventoryManager
+in Solution Explorer and select Set as Startup Project.
 
-    dotnet tool restore
+At PM>, run Get-Migration. If the command is unavailable, install the tools once:
 
-In the terminal, enter the Console project folder that contains Program.cs.
+    Install-Package Microsoft.EntityFrameworkCore.Tools -Version 10.0.14 -ProjectName EF10_InventoryManager
 
-    cd EF10_InventoryManager
-    dotnet ef migrations list --project ../EF10_InventoryDBLibrary --startup-project .
+10.0.14 is the V4 Starter version. In a continued project, use your EF Core version.
+Use Build > Build Solution to build and Ctrl+F5 to run the Console program.
 
-The earlier migration is usually AddCategoryRelationship. Complete the earlier checkpoint if it is missing.
-Follow the site for your new model, migration and Console exercises.
+## Continue your Session 10 project
 
-## Isolated starter
+Use the solution and database that contain the V4 Category relationship. Keep your connection
+settings, design-time factory and existing Migrations. Verify the intended database. The latest
+V4 Migration is usually AddCategoryRelationship. Check its actual name in Get-Migration.
 
-Use .NET 10 SDK and a SQL Server instance where your account can create the lab database. Open the
-starter solution, set YOUR_SERVER in EF10_InventoryManager/appsettings.json and keep the database
-name DBM_CodeFirst_MediaInventory_S11_Practice. This starter ships the complete baseline model for a separate database.
+## Isolated V4 Starter
 
-For a fresh copy, run these commands once. The first starts in the folder containing the .sln file.
+Use .NET 10 and SQL Server. In EF10_InventoryManager/appsettings.json, set YOUR_SERVER and keep
+DBM_CodeFirst_MediaInventory_S11_Practice as the database name. Initialize the baseline in PMC.
 
-    dotnet tool restore
-    cd EF10_InventoryManager
-    dotnet build
-    dotnet ef migrations add InitializeMediaInventoryV4 --project ../EF10_InventoryDBLibrary --startup-project .
-    dotnet ef migrations script 0 InitializeMediaInventoryV4 --project ../EF10_InventoryDBLibrary --startup-project . --output Baseline.sql
-    dotnet ef database update InitializeMediaInventoryV4 --project ../EF10_InventoryDBLibrary --startup-project .
+    Get-Migration
+    Add-Migration InitializeMediaInventoryV4
+    Script-Migration -From 0 -To InitializeMediaInventoryV4 -Output Baseline.sql
 
-Review Baseline.sql before running the last command. If the baseline migration already exists in
-your copy, reuse it. If the practice database already holds a different migration history, continue
-from the matching project files or use the lesson's original continuation route.
-Once the baseline is applied, run dotnet run and confirm with y to insert example rows in the
-isolated checkpoint. Record their IDs. Then return to the codelab to create AddItemDetails.
+Generate InitializeMediaInventoryV4 only if it is missing. Review Baseline.sql, then apply the
+baseline if pending:
 
-## Console files
+    Update-Database -Migration InitializeMediaInventoryV4
+    Get-Migration
 
-After applying the lesson migration, copy the three .cs files in Session11_Console_Files.zip into
-EF10_InventoryManager under their matching names. Keep your connection settings and design-time
-factory. Then run:
+Run the baseline app with Ctrl+F5 and answer y to prepare the sample rows. Record their IDs.
 
-    dotnet build
-    dotnet run
+## Complete the lesson
 
-Choose option 1. It adds only missing practice rows. Run dotnet run -- --sql if you need to observe
-the actual SELECT/INSERT/UPDATE commands. The SQL downloads are optional verification aids.
+1. Follow Step 04 to review and apply AddItemDetails in PMC.
+2. Copy all three .cs files from Session11_Console_Files.zip into EF10_InventoryManager.
+   Build the solution, run with Ctrl+F5, and choose option 1 to prepare the practice data.
+3. Use options 2–5 to verify category FKs, update an assignment and save shelf details.
+   Complete the independent report with option 6.
+4. In Step 08, apply AddGenresAndItemGenres in PMC, then add and run guided option 7.
+   Verify the three associations and continue with this solution and database in Session 12.

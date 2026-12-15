@@ -57,14 +57,14 @@
             </div>
             <nav aria-label="Lesson sections">
                 <ol class="step-nav">
-<li><button class="step-link" data-step="0" aria-controls="s6-panel-0"><span class="step-num">01</span><span>Three relationship types<small>15 min</small></span><span class="tick" aria-hidden="true">✓</span></button></li>
-<li><button class="step-link" data-step="1" aria-controls="s6-panel-1"><span class="step-num">02</span><span>Keys and navigations<small>12 min</small></span><span class="tick" aria-hidden="true">✓</span></button></li>
-<li><button class="step-link" data-step="2" aria-controls="s6-panel-2"><span class="step-num">03</span><span>Build a one-to-one<small>16 min</small></span><span class="tick" aria-hidden="true">✓</span></button></li>
-<li><button class="step-link" data-step="3" aria-controls="s6-panel-3"><span class="step-num">04</span><span>Migrate and set up<small>16 min</small></span><span class="tick" aria-hidden="true">✓</span></button></li>
-<li><button class="step-link" data-step="4" aria-controls="s6-panel-4"><span class="step-num">05</span><span>Eager and explicit loading<small>24 min</small></span><span class="tick" aria-hidden="true">✓</span></button></li>
-<li><button class="step-link" data-step="5" aria-controls="s6-panel-5"><span class="step-num">06</span><span>Save relationship changes<small>18 min</small></span><span class="tick" aria-hidden="true">✓</span></button></li>
-<li><button class="step-link" data-step="6" aria-controls="s6-panel-6"><span class="step-num">07</span><span>Independent category report<small>14 min</small></span><span class="tick" aria-hidden="true">✓</span></button></li>
-<li><button class="step-link" data-step="7" aria-controls="s6-panel-7"><span class="step-num">08</span><span>Discussion and evidence<small>5 min</small></span><span class="tick" aria-hidden="true">✓</span></button></li>
+<li><button class="step-link" data-step="0" aria-controls="s6-panel-0"><span class="step-num">01</span><span>Three relationship types and PMC<small>10 min</small></span><span class="tick" aria-hidden="true">✓</span></button></li>
+<li><button class="step-link" data-step="1" aria-controls="s6-panel-1"><span class="step-num">02</span><span>Keys and navigations<small>10 min</small></span><span class="tick" aria-hidden="true">✓</span></button></li>
+<li><button class="step-link" data-step="2" aria-controls="s6-panel-2"><span class="step-num">03</span><span>Build a one-to-one<small>14 min</small></span><span class="tick" aria-hidden="true">✓</span></button></li>
+<li><button class="step-link" data-step="3" aria-controls="s6-panel-3"><span class="step-num">04</span><span>Apply the shared-key Migration in PMC<small>15 min</small></span><span class="tick" aria-hidden="true">✓</span></button></li>
+<li><button class="step-link" data-step="4" aria-controls="s6-panel-4"><span class="step-num">05</span><span>Verify a one-to-many<small>10 min</small></span><span class="tick" aria-hidden="true">✓</span></button></li>
+<li><button class="step-link" data-step="5" aria-controls="s6-panel-5"><span class="step-num">06</span><span>Save relationship changes<small>15 min</small></span><span class="tick" aria-hidden="true">✓</span></button></li>
+<li><button class="step-link" data-step="6" aria-controls="s6-panel-6"><span class="step-num">07</span><span>Independent category report<small>16 min</small></span><span class="tick" aria-hidden="true">✓</span></button></li>
+<li><button class="step-link" data-step="7" aria-controls="s6-panel-7"><span class="step-num">08</span><span>Build a many-to-many<small>30 min</small></span><span class="tick" aria-hidden="true">✓</span></button></li>
 </ol>
             </nav>
             <div class="sidebar-resources"><span>QUICK REFERENCES</span><a href="downloads/START-HERE.md" download>Start here</a><a href="downloads/Relationship_Quick_Reference.md" download>Relationship map</a><a href="downloads/02-verify-relationships.sql" download>Verify in SQL Server</a><a href="#sources" id="s6-sources-link">Sources and downloads</a><button id="s6-reset" type="button">Reset progress</button><small id="s6-storage-status">Progress saves on this device.</small></div>
@@ -91,7 +91,7 @@
         <div class="chips"><span>DBM · PDB2</span><span>EF Core 10</span><span>120 min practice</span></div>
     </div>
 </div>
-<div class="panel-head"><span class="section-kicker">SESSION 11 · STEP 01 / 08 · 15 MINUTES</span><h1 id="s6-title-0" tabindex="-1">Three relationship types</h1></div>
+<div class="panel-head"><span class="section-kicker">SESSION 11 · STEP 01 / 08 · 10 MINUTES</span><h1 id="s6-title-0" tabindex="-1">Three relationship types and PMC</h1></div>
 <div class="card s2-card">
     <h2>How does a SQL relationship become an EF relationship?</h2>
     <p>The catalogue already has <code>Items</code> and <code>Categories</code>. We need to display related data and add a shelf-details record for an item. Start with what you know about keys and decide where each foreign key belongs.</p>
@@ -104,7 +104,7 @@
         </tbody>
     </table></div>
     <details><summary>See the three EF mappings side by side</summary>
-        <p>The first mapping is already in V4. The second is today's change. The third previews the join entity you will build in Session 12.</p>
+        <p>The first mapping is already in V4. The second is today's change. The third is the join entity you will build in Step 08.</p>
         <div class="code-shell"><div class="code-head"><span>C# · one-to-many in the existing DbContext</span><button class="copy copy-btn" type="button">Copy code</button></div><pre tabindex="0"><code>modelBuilder.Entity&lt;Item&gt;()
     .HasOne(i =&gt; i.Category)
     .WithMany(c =&gt; c.Items)
@@ -122,7 +122,7 @@ modelBuilder.Entity&lt;ItemGenre&gt;()
     .HasOne(x =&gt; x.Genre).WithMany(g =&gt; g.ItemGenres)
     .HasForeignKey(x =&gt; x.GenreId);</code></pre></div>
     </details>
-    <p><strong>Success today.</strong> Trace a foreign key to its navigation, extend V4 with one detail record per title, explain the SQL behind a related query, and save a validated relationship change.</p>
+    <p><strong>Success today.</strong> Implement and verify all three relationship types. Reuse the existing Category FK, build shared-key shelf details, and create the Item–Genre join. Review and apply both new Migrations from PMC.</p>
 </div>
 <div class="card s2-card">
     <h2>Choose your starting point</h2>
@@ -130,12 +130,28 @@ modelBuilder.Entity&lt;ItemGenre&gt;()
         <article><strong>Continue the Session 10 project</strong><p>Open your solution and keep its database and migration history. Confirm V4 contains <code>Categories</code> and nullable <code>Items.CategoryId</code>.</p></article>
         <article><strong>Use the isolated V4 starter</strong><p>Use this route if your earlier project is unavailable. Initialize the V4 checkpoint once in the separate <code>DBM_CodeFirst_MediaInventory_S11_Practice</code> database.</p><a class="button s2-btn secondary" href="downloads/EF10_Session11_V4_Starter.zip" download>Download V4 starter</a></article>
     </div>
-    <p>Use <a href="downloads/START-HERE.md" download>START-HERE</a> for both routes. The diagrams, examples and prediction questions are available directly on this page for self-study.</p>
+    <p>Use <a href="downloads/START-HERE.md" download>START-HERE</a> for both routes.</p>
+</div>
+<div class="card s2-card" id="pmc-setup">
+    <h2>Configure Package Manager Console in Visual Studio</h2>
+    <ol>
+        <li>Open the <code>.sln</code>. Select <strong>Tools → NuGet Package Manager → Package Manager Console</strong>.</li>
+        <li>At the top of the PMC window, select <code>EF10_InventoryDBLibrary</code> as <strong>Default project</strong>. The Migration files belong there.</li>
+        <li>In <strong>Solution Explorer</strong>, right-click <code>EF10_InventoryManager</code> and select <strong>Set as Startup Project</strong>. EF uses this project to start the design-time configuration.</li>
+    </ol>
+    <p>Enter Migration commands at the <code>PM&gt;</code> prompt. Check the setup with <code>Get-Migration</code>. If the EF command is unavailable, install the tools once using the version in your project's <code>Directory.Build.props</code>. The V4 Starter uses <code>10.0.14</code>.</p>
+    <details><summary>Install the PMC tools if needed</summary>
+        <div class="code-shell"><div class="code-head"><span>PMC · EF Core Tools for the V4 Starter</span><button class="copy copy-btn" type="button">Copy code</button></div><pre tabindex="0"><code>Install-Package Microsoft.EntityFrameworkCore.Tools -Version 10.0.14 -ProjectName EF10_InventoryManager</code></pre></div>
+        <p>When continuing a different project, use its EF Core version. Keep the two project selections above when you return to the Migration commands.</p>
+    </details>
+    <div class="code-shell"><div class="code-head"><span>PMC · check the current Migration history</span><button class="copy copy-btn" type="button">Copy code</button></div><pre tabindex="0"><code>Get-Migration</code></pre></div>
+    <p>Use <strong>Build → Build Solution</strong> to build your code and <strong>Ctrl+F5</strong> to run the Console app.</p>
+
 </div>
 <footer class="step-footer"><button class="button secondary s2-btn" data-prev disabled>Previous</button><div class="step-actions"><button class="button s2-btn primary" data-complete="0" aria-pressed="false">✓ Mark step complete</button><button class="button secondary s2-btn" data-next>Next</button></div></footer>
 </section>
 <section class="lesson" id="s6-panel-1" aria-labelledby="s6-title-1" hidden>
-<div class="panel-head"><span class="section-kicker">SESSION 11 · STEP 02 / 08 · 12 MINUTES</span><h1 id="s6-title-1" tabindex="-1">Keys and navigations</h1></div>
+<div class="panel-head"><span class="section-kicker">SESSION 11 · STEP 02 / 08 · 10 MINUTES</span><h1 id="s6-title-1" tabindex="-1">Keys and navigations</h1></div>
 <div class="card s2-card">
     <h2>Read the relationship from either side</h2>
     <p>In the book's Category–Item example, two film titles can share one category. Our version keeps <code>CategoryId</code> nullable, so imported titles can wait for classification.</p>
@@ -152,8 +168,8 @@ modelBuilder.Entity&lt;ItemGenre&gt;()
         <thead><tr><th>Member</th><th>What it tells you</th></tr></thead>
         <tbody>
             <tr><td><code>Item.CategoryId</code></td><td>The stored FK value. NULL means that the row has no category assignment.</td></tr>
-            <tr><td><code>Item.Category</code></td><td>The related C# object once the reference is loaded. A null reference alone is ambiguous.</td></tr>
-            <tr><td><code>Category.Items</code></td><td>The inverse navigation. An initialized collection starts empty before related rows are loaded.</td></tr>
+            <tr><td><code>Item.Category</code></td><td>The reference navigation from the item to its category.</td></tr>
+            <tr><td><code>Category.Items</code></td><td>The collection navigation from the category to its items.</td></tr>
         </tbody>
     </table></div>
     <details id="category-convention-note">
@@ -170,15 +186,15 @@ modelBuilder.Entity&lt;ItemGenre&gt;()
 FROM dbo.Items AS i
 LEFT JOIN dbo.Categories AS c ON c.Id = i.CategoryId
 ORDER BY i.Id;</code></pre></div>
-        <p>The row for Arrival remains and <code>CategoryName</code> is NULL. The book's required relationship produces an INNER JOIN in Listing 6‑8. In our optional relationship, inspect the actual SQL later to see how EF keeps unassigned rows.</p>
+        <p>The row for Arrival remains because the left join keeps each item. Its <code>CategoryName</code> is NULL.</p>
     </details>
-    <details lang="ar" dir="rtl"><summary>توضيح بالعربي</summary><p>قيمة <bdi>CategoryId</bdi> موجودة في الصف، أما <bdi>Category</bdi> فهي مرجع لكائن في C#. إذا المفتاح فيه قيمة والمرجع ظاهر <bdi>null</bdi>، افحصي طريقة تحميل العلاقة قبل ما تستنتجي إن التصنيف غايب من قاعدة البيانات.</p></details>
+
     <details><summary>What would make this relationship required?</summary><p>Use a non-nullable FK and a required relationship when every item must reference a category. In a populated database, first verify a real category for each unassigned item, apply those assignments, and review a separate migration for the column. This lab keeps the optional V4 policy.</p></details>
 </div>
 <footer class="step-footer"><button class="button secondary s2-btn" data-prev>Previous</button><div class="step-actions"><button class="button s2-btn primary" data-complete="1" aria-pressed="false">✓ Mark step complete</button><button class="button secondary s2-btn" data-next>Next</button></div></footer>
 </section>
 <section class="lesson" id="s6-panel-2" aria-labelledby="s6-title-2" hidden>
-<div class="panel-head"><span class="section-kicker">SESSION 11 · STEP 03 / 08 · 16 MINUTES</span><h1 id="s6-title-2" tabindex="-1">Build a one-to-one</h1></div>
+<div class="panel-head"><span class="section-kicker">SESSION 11 · STEP 03 / 08 · 14 MINUTES</span><h1 id="s6-title-2" tabindex="-1">Build a one-to-one</h1></div>
 <div class="card s2-card">
     <h2>Model optional shelf details for an existing item</h2>
     <p>Each catalogue title can have one shelf-details record. Some items arrive before their shelf location is assigned. A separate row keeps those items valid while enforcing one detail per item.</p>
@@ -232,15 +248,14 @@ public class ItemDetail
 <footer class="step-footer"><button class="button secondary s2-btn" data-prev>Previous</button><div class="step-actions"><button class="button s2-btn primary" data-complete="2" aria-pressed="false">✓ Mark step complete</button><button class="button secondary s2-btn" data-next>Next</button></div></footer>
 </section>
 <section class="lesson" id="s6-panel-3" aria-labelledby="s6-title-3" hidden>
-<div class="panel-head"><span class="section-kicker">SESSION 11 · STEP 04 / 08 · 16 MINUTES</span><h1 id="s6-title-3" tabindex="-1">Migrate and set up</h1></div>
+<div class="panel-head"><span class="section-kicker">SESSION 11 · STEP 04 / 08 · 15 MINUTES</span><h1 id="s6-title-3" tabindex="-1">Apply the shared-key Migration in PMC</h1></div>
 <div class="card s2-card">
     <h2>Review the migration against the prior checkpoint</h2>
-    <p>Run the commands from <code>EF10_InventoryManager</code>, the Console project folder containing <code>Program.cs</code>. The <code>--project</code> path points to the sibling that owns the migrations. <code>--startup-project .</code> points to the current folder.</p>
-    <div class="code-shell"><div class="code-head"><span>Terminal · build, scaffold and list</span><button class="copy copy-btn" type="button">Copy code</button></div><pre tabindex="0"><code>dotnet build
-dotnet ef migrations add AddItemDetails --project ../EF10_InventoryDBLibrary --startup-project .
-dotnet ef migrations list --project ../EF10_InventoryDBLibrary --startup-project .</code></pre></div>
-    <p>In the next command, replace <code>&lt;previous&gt;</code> with your actual previous migration name or ID. The usual Session 10 name is <code>AddCategoryRelationship</code>. An isolated starter uses the baseline name shown in START-HERE.</p>
-    <div class="code-shell"><div class="code-head"><span>Terminal · preview the SQL</span><button class="copy copy-btn" type="button">Copy code</button></div><pre tabindex="0"><code>dotnet ef migrations script &lt;previous&gt; AddItemDetails --project ../EF10_InventoryDBLibrary --startup-project . --output AddItemDetails.sql</code></pre></div>
+    <p>Keep <code>EF10_InventoryDBLibrary</code> as the PMC Default project and <code>EF10_InventoryManager</code> as the Startup Project. Build the solution and check the Migration list. Create <code>AddItemDetails</code> only if it is missing.</p>
+    <div class="code-shell"><div class="code-head"><span>PMC · inspect the current state</span><button class="copy copy-btn" type="button">Copy code</button></div><pre tabindex="0"><code>Get-Migration</code></pre></div>
+    <div class="code-shell"><div class="code-head"><span>PMC · create the shared-key Migration</span><button class="copy copy-btn" type="button">Copy code</button></div><pre tabindex="0"><code>Add-Migration AddItemDetails</code></pre></div>
+    <p>Use your actual previous Migration name in <code>-From</code>. The usual Session 10 name is <code>AddCategoryRelationship</code>. For the isolated V4 Starter, use <code>InitializeMediaInventoryV4</code>.</p>
+    <div class="code-shell"><div class="code-head"><span>PMC · export SQL for review</span><button class="copy copy-btn" type="button">Copy code</button></div><pre tabindex="0"><code>Script-Migration -From AddCategoryRelationship -To AddItemDetails -Output AddItemDetails.sql</code></pre></div>
     <div class="table-wrap s2-table-wrap"><table class="s2-table">
         <thead><tr><th>Inspect</th><th>Expected result</th></tr></thead>
         <tbody>
@@ -249,83 +264,37 @@ dotnet ef migrations list --project ../EF10_InventoryDBLibrary --startup-project
             <tr><td><code>Down()</code></td><td>Drops <code>ItemDetails</code>. If it holds data, that data is lost when Down runs.</td></tr>
         </tbody>
     </table></div>
-    <p>Verify the connection and preserve your baseline item IDs. Apply only the reviewed migration.</p>
-    <div class="code-shell"><div class="code-head"><span>Terminal · apply Session 11</span><button class="copy copy-btn" type="button">Copy code</button></div><pre tabindex="0"><code>dotnet ef database update AddItemDetails --project ../EF10_InventoryDBLibrary --startup-project .</code></pre></div>
+    <p>Verify the target database and record the baseline item IDs. Apply the reviewed Migration if it is pending. If it is already applied, continue to the Console exercises.</p>
+    <div class="code-shell"><div class="code-head"><span>PMC · apply pending AddItemDetails and check</span><button class="copy copy-btn" type="button">Copy code</button></div><pre tabindex="0"><code>Update-Database -Migration AddItemDetails
+Get-Migration</code></pre></div>
     <label class="check"><input type="checkbox" data-save="schema"><span>I verified the shared key and confirmed that the existing item IDs and category assignments were preserved.</span></label>
 </div>
 <div class="card s2-card">
     <h2>Open the Console exercises</h2>
-    <p>Download <a href="downloads/Session11_Console_Files.zip" download>Session 11 Console files</a>. Copy its three <code>.cs</code> files into <code>EF10_InventoryManager</code> at their existing names. Keep your connection settings and design-time factory. The prepared application creates a fresh context per menu operation and supports <code>dotnet run -- --sql</code> to display executed commands.</p>
+    <p>Download <a href="downloads/Session11_Console_Files.zip" download>Session 11 Console files</a>. Copy its three <code>.cs</code> files into <code>EF10_InventoryManager</code> at their existing names. Keep your connection settings and design-time factory. Build the solution and run <code>EF10_InventoryManager</code> with <strong>Ctrl+F5</strong>.</p>
     <p>Run <strong>option 1</strong> once. The practice set adapts the book's films and book, and adds an unassigned title plus an empty practice category. Use the IDs printed by the app. It inserts only missing practice data and preserves previous assignments on a rerun.</p>
 </div>
 <footer class="step-footer"><button class="button secondary s2-btn" data-prev>Previous</button><div class="step-actions"><button class="button s2-btn primary" data-complete="3" aria-pressed="false">✓ Mark step complete</button><button class="button secondary s2-btn" data-next>Next</button></div></footer>
 </section>
 <section class="lesson" id="s6-panel-4" aria-labelledby="s6-title-4" hidden>
-<div class="panel-head"><span class="section-kicker">SESSION 11 · STEP 05 / 08 · 24 MINUTES</span><h1 id="s6-title-4" tabindex="-1">Eager and explicit loading</h1></div>
+<div class="panel-head"><span class="section-kicker">SESSION 11 · STEP 05 / 08 · 10 MINUTES</span><h1 id="s6-title-4" tabindex="-1">Verify a one-to-many</h1></div>
 <div class="card s2-card">
-    <h2>Diagnose two nulls that mean different things</h2>
-    <p>A developer reads all items and reports, “None of them has a category.” The FK column shows a value on Star Wars and NULL on Arrival. Use a separate context for each read and decide what the evidence actually supports.</p>
-    <div class="table-wrap s2-table-wrap"><table class="s2-table">
-        <thead><tr><th>Experiment</th><th>What to observe</th></tr></thead>
-        <tbody>
-            <tr><td>Fresh context, no <code>Include</code></td><td>Compare the FK and the C# reference on both rows.</td></tr>
-            <tr><td>Fresh context, <code>Include(i =&gt; i.Category)</code></td><td>Compare the references again and confirm that the unassigned item remains in the result.</td></tr>
-            <tr><td>Tracked item, <code>Reference(...).LoadAsync()</code></td><td>Load one category after loading the item. Observe <code>IsLoaded</code> and executed SQL.</td></tr>
-        </tbody>
-    </table></div>
-    <h3>TODO · Complete option 2</h3>
-    <p>In <code>Application.cs</code>, implement <code>CompareLoadsAsync</code>. Predict first, then use <code>ToQueryString()</code> on both query shapes before executing them. Run the app with <code>--sql</code> to observe the commands used for the separate explicit read.</p>
-    <details><summary>Guided solution · compare the three reads</summary>
-        <div class="code-shell"><div class="code-head"><span>C# · replace the CompareLoadsAsync stub</span><button class="copy copy-btn" type="button">Copy code</button></div><pre tabindex="0"><code>private async Task CompareLoadsAsync()
-{
-    // Use a fresh context for each experiment so tracked entities cannot fill navigations.
-    await using (var db = await factory.CreateDbContextAsync())
-    {
-        var scalarQuery = PracticeData.Items(db).AsNoTracking().OrderBy(i =&gt; i.Id);
-        Console.WriteLine($&quot;\nA. Without Include\n{scalarQuery.ToQueryString()}&quot;);
-        foreach (var item in await scalarQuery.ToListAsync())
-            PrintRead(item);
-    }
-
-    await using (var db = await factory.CreateDbContextAsync())
-    {
-        var eagerQuery = PracticeData.Items(db).AsNoTracking()
-            .Include(i =&gt; i.Category)
-            .Include(i =&gt; i.Detail)
-            .OrderBy(i =&gt; i.Id);
-        Console.WriteLine($&quot;\nB. With Include\n{eagerQuery.ToQueryString()}&quot;);
-        foreach (var item in await eagerQuery.ToListAsync())
-            PrintRead(item);
-    }
-
-    await using (var db = await factory.CreateDbContextAsync())
-    {
-        var movie = await db.Items.SingleOrDefaultAsync(i =&gt; i.CatalogCode == PracticeData.StarWars);
-        if (movie is null)
-        {
-            Console.WriteLine(&quot;Run option 1 to create the practice data.&quot;);
-            return;
-        }
-
-        var reference = db.Entry(movie).Reference(i =&gt; i.Category);
-        Console.WriteLine($&quot;\nC. Explicit load, before: IsLoaded = {reference.IsLoaded}&quot;);
-        await reference.LoadAsync();
-        Console.WriteLine($&quot;After: IsLoaded = {reference.IsLoaded}; Category = {movie.Category?.Name ?? &quot;(none)&quot;}&quot;);
-    }
-}</code></pre></div>
-        <p>Listing 6‑7 is the source for <code>Include(i =&gt; i.Category)</code>. We add a missing-category row, a second reference (<code>Detail</code>) and a separate explicit-loading experiment.</p>
+    <h2>Use the existing one-to-many relationship</h2>
+    <p>Run option 2 and record the IDs of Movies, Star Wars, Batman and Arrival. Compare the <code>CategoryId</code> values of the three items.</p>
+    <ol>
+        <li>Predict which practice titles have the Movies ID. Then run option 3 and enter the actual Movies ID.</li>
+        <li>Try the unused category. The category exists and its member count is zero.</li>
+        <li>Explain why Arrival is absent from the Movies members. Use its stored foreign key as evidence.</li>
+    </ol>
+    <details><summary>Connect the Console output to the SQL rule</summary>
+        <p>Option 3 selects practice items where <code>Items.CategoryId</code> equals the chosen <code>Categories.Id</code>. Star Wars and Batman can share the same stored FK. Arrival starts with <code>NULL</code>.</p>
     </details>
-    <details><summary>What could make the first test misleading?</summary>
-        <p>With tracking, EF can connect an item to a category already loaded in the same context. This is relationship fixup. Fresh contexts and no-tracking reads isolate the two list experiments.</p>
-    </details>
-    <details><summary>Where does lazy loading fit?</summary><p>Eager loading declares what to fetch in the original query. Explicit loading requests a navigation later in code. With lazy loading configured, accessing a navigation can trigger a query. Predict how many extra requests could be triggered by accessing Category for many items in a loop. See <a href="https://learn.microsoft.com/en-us/ef/core/querying/related-data/lazy" target="_blank" rel="noopener">Microsoft Learn · lazy loading and N+1</a>.</p></details>
-    <h3>Read the other direction</h3>
-    <p>Run option 3. Explain why <code>Categories.Include(c =&gt; c.Items)</code> is a collection load and should retain the empty practice category. Compare it with the reference load from an item to a category.</p>
+    <label class="check"><input type="checkbox" data-save="category-keys"><span>I confirmed that two titles share the Movies FK and that Arrival starts unassigned.</span></label>
 </div>
 <footer class="step-footer"><button class="button secondary s2-btn" data-prev>Previous</button><div class="step-actions"><button class="button s2-btn primary" data-complete="4" aria-pressed="false">✓ Mark step complete</button><button class="button secondary s2-btn" data-next>Next</button></div></footer>
 </section>
 <section class="lesson" id="s6-panel-5" aria-labelledby="s6-title-5" hidden>
-<div class="panel-head"><span class="section-kicker">SESSION 11 · STEP 06 / 08 · 18 MINUTES</span><h1 id="s6-title-5" tabindex="-1">Save relationship changes</h1></div>
+<div class="panel-head"><span class="section-kicker">SESSION 11 · STEP 06 / 08 · 15 MINUTES</span><h1 id="s6-title-5" tabindex="-1">Save relationship changes</h1></div>
 <div class="card s2-card">
     <h2>Save a relationship change and prove what changed</h2>
     <p>The shelf label is separate from an item's category. Update these relationships in two operations and verify their different effects in a fresh read.</p>
@@ -356,7 +325,7 @@ dotnet ef migrations list --project ../EF10_InventoryDBLibrary --startup-project
 <footer class="step-footer"><button class="button secondary s2-btn" data-prev>Previous</button><div class="step-actions"><button class="button s2-btn primary" data-complete="5" aria-pressed="false">✓ Mark step complete</button><button class="button secondary s2-btn" data-next>Next</button></div></footer>
 </section>
 <section class="lesson" id="s6-panel-6" aria-labelledby="s6-title-6" hidden>
-<div class="panel-head"><span class="section-kicker">SESSION 11 · STEP 07 / 08 · 14 MINUTES</span><h1 id="s6-title-6" tabindex="-1">Independent category report</h1></div>
+<div class="panel-head"><span class="section-kicker">SESSION 11 · STEP 07 / 08 · 16 MINUTES</span><h1 id="s6-title-6" tabindex="-1">Independent category report</h1></div>
 <div class="card s2-card">
     <h2>Independent task · category coverage before and after a change</h2>
     <p>The catalogue manager needs to know which categories have titles, how many of those titles are on sale, and how many titles still need classification. Build a report that remains useful when the catalogue changes.</p>
@@ -371,22 +340,147 @@ dotnet ef migrations list --project ../EF10_InventoryDBLibrary --startup-project
 <footer class="step-footer"><button class="button secondary s2-btn" data-prev>Previous</button><div class="step-actions"><button class="button s2-btn primary" data-complete="6" aria-pressed="false">✓ Mark step complete</button><button class="button secondary s2-btn" data-next>Next</button></div></footer>
 </section>
 <section class="lesson" id="s6-panel-7" aria-labelledby="s6-title-7" hidden>
-<div class="panel-head"><span class="section-kicker">SESSION 11 · STEP 08 / 08 · 5 MINUTES</span><h1 id="s6-title-7" tabindex="-1">Discussion and evidence</h1></div>
+<div class="panel-head"><span class="section-kicker">SESSION 11 · STEP 08 / 08 · 30 MINUTES</span><h1 id="s6-title-7" tabindex="-1">Build a many-to-many</h1></div>
+<div class="card s2-card" id="build-item-genres">
+    <h2>Build Item ↔ Genre through ItemGenre</h2>
+    <p>Star Wars can be Science Fiction and Adventure. The Fellowship of the Ring can also be Adventure. One row in <code>ItemGenres</code> represents one assignment.</p>
+    <figure class="rel-figure">
+        <figcaption>Two one-to-many relationships through an explicit join entity</figcaption>
+        <div class="rel-diagram" aria-label="Each Item and each Genre can have many ItemGenre rows. Each ItemGenre row links exactly one Item and one Genre.">
+            <div class="rel-node"><strong>Items</strong><span>Id · PK</span></div>
+            <div class="rel-edge"><span>1 → many</span></div>
+            <div class="rel-node"><strong>ItemGenres</strong><span>ItemId + GenreId · PK</span><span>AssignedAtUtc</span></div>
+            <div class="rel-edge"><span>many ← 1</span></div>
+            <div class="rel-node"><strong>Genres</strong><span>Id · PK</span></div>
+        </div>
+    </figure>
+    <h3>1. Add the entities and their mappings</h3>
+    <ol>
+        <li>Create <code>Genre.cs</code> and <code>ItemGenre.cs</code> in <code>EF10_InventoryModels</code>.</li>
+        <li>Add the <code>ItemGenres</code> collection inside the existing <code>Item</code> class.</li>
+        <li>Add the two <code>DbSet</code> properties to <code>InventoryDbContext</code>, and the mappings inside the existing <code>OnModelCreating</code>.</li>
+    </ol>
+    <details><summary>Show the entities, placement and Fluent API</summary>
+        <div class="code-shell"><div class="code-head"><span>EF10_InventoryModels · Genre.cs</span><button class="copy copy-btn" type="button">Copy code</button></div><pre tabindex="0"><code>using System.ComponentModel.DataAnnotations;
+
+namespace EF10_InventoryModels;
+
+public class Genre
+{
+    public int Id { get; set; }
+    [Required, StringLength(50)]
+    public string Name { get; set; } = string.Empty;
+    public ICollection&lt;ItemGenre&gt; ItemGenres { get; set; } = new List&lt;ItemGenre&gt;();
+}</code></pre></div>
+        <div class="code-shell"><div class="code-head"><span>EF10_InventoryModels · ItemGenre.cs</span><button class="copy copy-btn" type="button">Copy code</button></div><pre tabindex="0"><code>namespace EF10_InventoryModels;
+
+public class ItemGenre
+{
+    public int ItemId { get; set; }
+    public int GenreId { get; set; }
+    public DateTime AssignedAtUtc { get; set; }
+
+    public Item Item { get; set; } = null!;
+    public Genre Genre { get; set; } = null!;
+}</code></pre></div>
+        <div class="code-shell"><div class="code-head"><span>Item.cs · inside the existing class</span><button class="copy copy-btn" type="button">Copy code</button></div><pre tabindex="0"><code>public ICollection&lt;ItemGenre&gt; ItemGenres { get; set; } = new List&lt;ItemGenre&gt;();</code></pre></div>
+        <div class="code-shell"><div class="code-head"><span>InventoryDbContext.cs · next to the other DbSets</span><button class="copy copy-btn" type="button">Copy code</button></div><pre tabindex="0"><code>public DbSet&lt;Genre&gt; Genres { get; set; } = null!;
+public DbSet&lt;ItemGenre&gt; ItemGenres { get; set; } = null!;</code></pre></div>
+        <div class="code-shell"><div class="code-head"><span>InventoryDbContext.cs · inside OnModelCreating</span><button class="copy copy-btn" type="button">Copy code</button></div><pre tabindex="0"><code>modelBuilder.Entity&lt;Genre&gt;()
+    .HasIndex(g =&gt; g.Name)
+    .IsUnique();
+
+modelBuilder.Entity&lt;ItemGenre&gt;(entity =&gt;
+{
+    entity.HasKey(link =&gt; new { link.ItemId, link.GenreId });
+    entity.Property(link =&gt; link.AssignedAtUtc)
+        .HasDefaultValueSql(&quot;SYSUTCDATETIME()&quot;);
+
+    entity.HasOne(link =&gt; link.Item)
+        .WithMany(item =&gt; item.ItemGenres)
+        .HasForeignKey(link =&gt; link.ItemId)
+        .OnDelete(DeleteBehavior.Cascade);
+
+    entity.HasOne(link =&gt; link.Genre)
+        .WithMany(genre =&gt; genre.ItemGenres)
+        .HasForeignKey(link =&gt; link.GenreId)
+        .OnDelete(DeleteBehavior.Cascade);
+});</code></pre></div>
+    </details>
+    <p>Either foreign key can repeat. The composite primary key makes each <code>(ItemId, GenreId)</code> pair unique. The UTC timestamp belongs to the link because it records when that pair was assigned.</p>
+
+    <h3>2. Generate and apply a separate Migration</h3>
+    <p>Start with <code>AddItemDetails</code> applied. Build the solution, then list the Migrations in PMC. Generate <code>AddGenresAndItemGenres</code> only if it is missing.</p>
+    <div class="code-shell"><div class="code-head"><span>PMC · inspect migration history</span><button class="copy copy-btn" type="button">Copy code</button></div><pre tabindex="0"><code>Get-Migration</code></pre></div>
+    <div class="code-shell"><div class="code-head"><span>PMC · create the join Migration</span><button class="copy copy-btn" type="button">Copy code</button></div><pre tabindex="0"><code>Add-Migration AddGenresAndItemGenres</code></pre></div>
+    <div class="code-shell"><div class="code-head"><span>PMC · export the join SQL</span><button class="copy copy-btn" type="button">Copy code</button></div><pre tabindex="0"><code>Script-Migration -From AddItemDetails -To AddGenresAndItemGenres -Output AddGenresAndItemGenres.sql</code></pre></div>
+    <p>If your preceding Migration has a different name, use that actual name in the script command. Review the new <code>Genres</code> and <code>ItemGenres</code> tables, the two foreign keys and composite primary key. Apply the Migration to the lab database if it is pending. If it is already applied, go to the link exercise.</p>
+    <div class="code-shell"><div class="code-head"><span>PMC · apply pending AddGenresAndItemGenres and check</span><button class="copy copy-btn" type="button">Copy code</button></div><pre tabindex="0"><code>Update-Database -Migration AddGenresAndItemGenres
+Get-Migration</code></pre></div>
+    <h3>3. Save and verify the three links</h3>
+    <p>Add this guided operation to the Session 11 Console app. It finds the existing IDs and inserts missing links. You should see one item with two genres and one genre used by both items.</p>
+    <details><summary>Show the Console changes in Application.cs</summary>
+        <p>Add the label inside the existing menu string, the case inside the existing <code>switch</code>, and the method directly inside the <code>Application</code> class. Run option 7 after the Migration is applied.</p>
+        <div class="code-shell"><div class="code-head"><span>Menu · add this line before 0. Exit</span><button class="copy copy-btn" type="button">Copy code</button></div><pre tabindex="0"><code>7. Prepare and save genre links</code></pre></div>
+        <div class="code-shell"><div class="code-head"><span>Switch · add this case before default</span><button class="copy copy-btn" type="button">Copy code</button></div><pre tabindex="0"><code>case &quot;7&quot;: await PrepareGenreLinksAsync(); break;</code></pre></div>
+        <div class="code-shell"><div class="code-head"><span>Application.cs · add the method inside Application</span><button class="copy copy-btn" type="button">Copy code</button></div><pre tabindex="0"><code>private async Task PrepareGenreLinksAsync()
+{
+    await using var db = await factory.CreateDbContextAsync();
+    await PracticeData.PrepareAsync(db);
+    foreach (var name in new[] { &quot;Science Fiction&quot;, &quot;Adventure&quot; })
+    {
+        if (!await db.Genres.AnyAsync(g =&gt; g.Name == name))
+            db.Genres.Add(new Genre { Name = name });
+    }
+    await db.SaveChangesAsync();
+
+    var pairs = new[]
+    {
+        (Code: PracticeData.StarWars, Name: &quot;Science Fiction&quot;),
+        (Code: PracticeData.StarWars, Name: &quot;Adventure&quot;),
+        (Code: PracticeData.LordOfTheRings, Name: &quot;Adventure&quot;)
+    };
+
+    foreach (var pair in pairs)
+    {
+        int itemId = await db.Items.Where(i =&gt; i.CatalogCode == pair.Code)
+            .Select(i =&gt; i.Id).SingleAsync();
+        int genreId = await db.Genres.Where(g =&gt; g.Name == pair.Name)
+            .Select(g =&gt; g.Id).SingleAsync();
+        if (await db.ItemGenres.FindAsync(itemId, genreId) is null)
+            db.ItemGenres.Add(new ItemGenre { ItemId = itemId, GenreId = genreId });
+    }
+
+    await db.SaveChangesAsync();
+    Console.WriteLine(&quot;The three practice links are ready. Verify the ItemGenres rows in SQL Server.&quot;);
+}</code></pre></div>
+    </details>
+    <details><summary>Verify the saved links in SQL Server</summary>
+        <div class="code-shell"><div class="code-head"><span>SQL · read the three practice associations</span><button class="copy copy-btn" type="button">Copy code</button></div><pre tabindex="0"><code>SELECT i.CatalogCode, i.Name AS ItemName, g.Name AS Genre, ig.AssignedAtUtc
+FROM dbo.ItemGenres AS ig
+JOIN dbo.Items AS i ON i.Id = ig.ItemId
+JOIN dbo.Genres AS g ON g.Id = ig.GenreId
+WHERE i.CatalogCode IN (&#x27;S11-STAR-WARS&#x27;, &#x27;S11-LOTR&#x27;)
+ORDER BY i.CatalogCode, g.Name;</code></pre></div>
+        <p>Expected practice links: Star Wars → Adventure, Star Wars → Science Fiction, The Fellowship of the Ring → Adventure. Each link has a UTC assignment time.</p>
+    </details>
+    <label class="check"><input type="checkbox" data-save="genre-links"><span>I applied the join Migration and verified the three saved associations.</span></label>
+</div>
 <div class="card s2-card">
     <h2>Evidence and discussion</h2>
     <p>Use the <a href="downloads/evidence.md" download>evidence checklist</a>. A screenshot should show the actual query or menu result and the ID or FK that establishes it.</p>
-    <label class="check"><input type="checkbox" data-save="joins"><span>I can explain why a null navigation does not establish that the row is unassigned.</span></label>
+    <label class="check"><input type="checkbox" data-save="joins"><span>I verified the existing one-to-many relationship using the stored category IDs.</span></label>
     <label class="check"><input type="checkbox" data-save="detail"><span>I verified the shared PK/FK and updated a shelf detail without creating a second row.</span></label>
     <label class="check"><input type="checkbox" data-save="writes"><span>I tested a valid assignment, an invalid category ID and an unassignment.</span></label>
     <label class="check"><input type="checkbox" data-save="report"><span>I wrote the category report and verified a predicted count change after assigning an item.</span></label>
-    <p><strong>Discuss.</strong> An item classified as Movies may also be Science Fiction and Adventure. Would adding two GenreId columns scale to the next title? Bring a design to Session 12.</p>
+    <p><strong>Discuss.</strong> An item classified as Movies may also be Science Fiction and Adventure. Which constraint prevents the same genre from being assigned twice? In Session 12, reuse the saved links and build the operations that change them.</p>
 </div>
 <div class="card s2-card" id="sources">
     <h2>Sources and downloads</h2>
     <ul>
-        <li>Gorman, <em>Practical Entity Framework Core 10</em>. Activity 5‑1, Listings 5‑25 to 5‑27 for Category–Item. Activity 6‑1, Listings 6‑7 and 6‑8 for Include and generated SQL, 6‑14 for related inserts, and 6‑19 for tracked changes. Shelf details is a course extension using the shared-PK pattern.</li>
+        <li>Gorman, <em>Practical Entity Framework Core 10</em>. Activity 5‑1, Listings 5‑25 to 5‑27 for Category–Item. Activity 5‑1, Listings 5‑29 to 5‑32 for implicit and explicit join patterns. Activity 6‑1, Listing 6‑14 for related inserts and 6‑19 for tracked changes. Shelf details is a course extension using the shared-PK pattern.</li>
         <li><a href="https://github.com/Apress/Practical-Entity-Framework-Core-10" target="_blank" rel="noopener">Book example repository</a></li>
-        <li><a href="https://learn.microsoft.com/ef/core/modeling/relationships/one-to-one" target="_blank" rel="noopener">Microsoft Learn · one-to-one and shared PK</a> · <a href="https://learn.microsoft.com/ef/core/querying/related-data/" target="_blank" rel="noopener">Loading related data</a></li>
+        <li><a href="https://learn.microsoft.com/ef/core/modeling/relationships/one-to-one" target="_blank" rel="noopener">Microsoft Learn · one-to-one and shared PK</a> · <a href="https://learn.microsoft.com/ef/core/cli/powershell" target="_blank" rel="noopener">EF Core commands in PMC</a></li>
         <li><a href="downloads/Relationship_Quick_Reference.md" download>Relationship reference</a> · <a href="downloads/02-verify-relationships.sql" download>Read-only SQL verification</a> · <a href="downloads/Session11_Console_Files.zip" download>Console files</a></li>
     </ul>
 </div>

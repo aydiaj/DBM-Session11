@@ -6,16 +6,20 @@
   const n = panels.length;
   // Session 11 has independent local progress.
   const KEY = 'dbm-session11-relations-current-progress-v5';
+  const LESSON_REVISION = 1;
   const THEME = 'dbm-session11-relations-current-theme-v1';
   let state = { completed: [], values: {} };
   try {
     const saved = JSON.parse(localStorage.getItem(KEY) || 'null');
     if (saved && Array.isArray(saved.completed) && saved.values && typeof saved.values === 'object') {
-      state = {completed:[...new Set(saved.completed.filter(i => Number.isInteger(i) && i >= 0 && i < n))],values:saved.values};
+      // Step 05 now verifies foreign keys. Keep credit for every other completed step.
+      const completed = saved.completed.filter(i => Number.isInteger(i) && i >= 0 && i < n
+        && (saved.lessonRevision === LESSON_REVISION || i !== 4));
+      state = { completed: [...new Set(completed)], values: saved.values };
     }
   } catch { $('#s6-storage-status').textContent = 'Progress storage unavailable. Keep your own notes.'; }
   const persist = () => {
-    try { localStorage.setItem(KEY, JSON.stringify(state)); }
+    try { localStorage.setItem(KEY, JSON.stringify({ ...state, lessonRevision: LESSON_REVISION })); }
     catch { $('#s6-storage-status').textContent = 'Progress storage unavailable. Keep your own notes.'; }
   };
   let current = 0, timer;
